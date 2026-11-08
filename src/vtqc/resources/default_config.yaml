@@ -1,0 +1,51 @@
+input:
+  sheet: 0
+  assume_timezone: UTC
+  dayfirst: auto            # auto | true | false
+
+clean:
+  voyage_pattern: "VY-{year}-{seq:04d}"
+  sentinel_values: [999, -999, 9999, -9999]
+  infer_blank_voyage: true
+
+segment:
+  gap_factor: 5
+  min_gap_s: 120
+  stationary_kn: 0.5
+  manoeuvring_kn: 5
+
+detect:
+  max_speed_kn: 30
+  hard_speed_kn: 60
+  return_tol_km: 2.0
+  gap_factor: 5
+  min_gap_s: 120
+  frozen_min_points: 5
+  frozen_min_minutes: 10
+  frozen_min_speed_kn: 3
+  noise_sigma_k: 4
+  precision_min_points: 20
+  land_check: true
+  land_buffer_km: 3
+  replay_min_points: 15
+  osc_min_m: 800
+  osc_min_points: 6
+  circle_max_km: 3
+  dup_conflict_m: 50
+  merge_gap_points: 20
+  context_pad_points: 15
+
+llm:
+  enabled: true
+  provider: gemini          # gemini | claude | gpt
+  model: gemini-2.5-flash
+  max_concurrency: 4
+  max_windows: 500
+  max_retries: 2
+  cache_dir: .vtqc_cache
+  confidence_floor: 0.6
+
+resolve:
+  review_policy: exclude     # exclude | include_flagged
+  interpolate_gaps: false
+  keep_low_precision: false
